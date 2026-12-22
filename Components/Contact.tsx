@@ -1,4 +1,4 @@
-import { FormEvent } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Reveal from "./Reveal";
 
@@ -8,25 +8,42 @@ import Section from "./Section";
 // Styles
 import styles from "../styles/components/contact.module.scss"
 
+const statusMessages = {
+    idle: "",
+    sending: "Sending your message…",
+    sent: "Thank you for your message. We'll get back to you soon!",
+    error: "There seems to be a problem sending your message. Please send us your enquiry via email.",
+};
+
 export default function Contact() {
+    const [status, setStatus] = useState<keyof typeof statusMessages>("idle");
+    const formRef = useRef<HTMLFormElement>(null);
+
+    // Result of a submission that was not made with fetch
+    useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.has("sent") && !params.has("error")) return;
+        setStatus(params.has("sent") ? "sent" : "error");
+        formRef.current.scrollIntoView({ block: "center" });
+    }, []);
 
     const submitContactForm = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const form = e.currentTarget;
-        const data = Object.fromEntries(new FormData(form));
-        const errorMessage = "There seems to be a problem sending your message. Please send us your enquiry via email.";
+        setStatus("sending");
 
         try {
-            const result = await fetch("https://getform.io/f/4fbcb412-43a3-4d8c-af68-61450c235831", {
+            const response = await fetch("/contact.php", {
                 method: "POST",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify(data),
+                headers: { Accept: "application/json" },
+                body: new FormData(form),
             });
-            if (!result.ok) return alert(errorMessage);
+            const result = await response.json();
+            if (!response.ok || !result.ok) return setStatus("error");
             form.reset();
-            alert("Thank you for your message. We'll get back to you soon!");
+            setStatus("sent");
         } catch {
-            alert(errorMessage);
+            setStatus("error");
         }
     }
 
@@ -59,23 +76,36 @@ export default function Contact() {
                                 </p>
                             </li>
                         </ul>
-                        <form name="contact-form" id="contact-form" className={styles.form} onSubmit={submitContactForm}>
+                        <form ref={formRef} name="contact-form" id="contact-form" className={styles.form} action="/contact.php" method="post" onSubmit={submitContactForm}>
                             <div className={styles.group}>
                                 <label htmlFor="name">Your Name</label>
-                                <input type="text" id="name" name="Name" placeholder="Your Name" autoComplete="name" required />
+                                <input type="text" id="name" name="name" placeholder="Your Name" autoComplete="name" maxLength={100} required />
                             </div>
                             <div className={styles.group}>
                                 <label htmlFor="email">Your Email</label>
-                                <input type="email" id="email" name="Email" placeholder="Your Email" autoComplete="email" required />
+                                <input type="email" id="email" name="email" placeholder="Your Email" autoComplete="email" maxLength={254} required />
                             </div>
                             <div className={styles.group}>
                                 <label htmlFor="message">Your Message</label>
-                                <textarea id="message" name="Message" placeholder="Your Message" required></textarea>
+                                <textarea id="message" name="message" placeholder="Your Message" maxLength={5000} required></textarea>
                             </div>
-                            <button type="submit" className={styles.button}>
-                                <span>Send Message</span>
+                            {/* Honeypot for bots, hidden from people */}
+                            <div className={styles.honeypot} aria-hidden="true">
+                                <label htmlFor="website">Leave this field empty</label>
+                                <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+                            </div>
+                            <button type="submit" className={styles.button} disabled={status === "sending"}>
+                                <span>{status === "sending" ? "Sending…" : "Send Message"}</span>
                             </button>
                         </form>
+                        <p className={`${styles.status} ${status === "error" ? styles.error : ""}`} role="status" aria-live="polite">
+                            {statusMessages[status]}
+                        </p>
+                        <p id="contact-sent" className={styles.fallback}>{statusMessages.sent}</p>
+                        <p id="contact-error" className={`${styles.fallback} ${styles.error}`}>{statusMessages.error}</p>
+                        <noscript>
+                            <style>{`#contact-sent:target, #contact-error:target { display: block; }`}</style>
+                        </noscript>
                     </div>
                 </Reveal>
             </div>

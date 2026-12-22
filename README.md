@@ -25,3 +25,8 @@ February 2021
 
 
 
+
+
+## Deploying (cPanel)
+Run `npm run build`, then upload the contents of `out/` (including `.htaccess`) to `public_html/`.
+The contact form is handled by `public/contact.php`, which needs PHP's `mail()`.

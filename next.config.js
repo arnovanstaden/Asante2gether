@@ -4,7 +4,11 @@ module.exports = {
     experimental: {
         agentUpgrade: false,
     },
+    // Static site for Apache (cPanel): `npm run build` writes it to out/
+    output: "export",
+    // Apache serves /page as a redirect to /page/
+    trailingSlash: true,
     images: {
-        qualities: [75, 95],
+        unoptimized: true,
     },
 };
