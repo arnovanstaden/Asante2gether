@@ -9,8 +9,8 @@ import styles from "../styles/components/offering.module.scss"
 export default function Offering() {
 
     const alt = "Business people shaking hands";
-    const { props: mobile } = getImageProps({ src: "/images/sections/offering-mobile.png", width: 768, height: 768, alt, quality: 95 });
-    const { props: desktop } = getImageProps({ src: "/images/sections/offering.png", width: 1500, height: 1500, alt, quality: 95 });
+    const { props: mobile } = getImageProps({ src: "/images/sections/offering-mobile.png", width: 768, height: 768, alt });
+    const { props: desktop } = getImageProps({ src: "/images/sections/offering.png", width: 1500, height: 1500, alt });
 
     return (
         <Section
