@@ -23,8 +23,8 @@ const getKeyframes = (effect: Effect, from?: Direction): Keyframe[] => {
     const [x, y] = from ? offsets[from] : ["0", "0"];
     const rotate = effect === "roll" ? ` rotate(${from === "right" ? 120 : -120}deg)` : "";
     return [
-        { opacity: effect === "slide" ? 1 : 0, transform: `translate3d(${x}, ${y}, 0)${rotate}`, visibility: "visible" },
-        { opacity: 1, transform: "none", visibility: "visible" },
+        { opacity: effect === "slide" ? 1 : 0, transform: `translate3d(${x}, ${y}, 0)${rotate}` },
+        { opacity: 1, transform: "none" },
     ];
 };
 
@@ -43,14 +43,14 @@ export default function Reveal({ children, effect = "fade", from, cascade, durat
             ? Array.from(roots[0].children) as HTMLElement[]
             : roots;
 
-        targets.forEach(target => target.style.visibility = "hidden");
+        targets.forEach(target => target.style.opacity = "0");
 
         // Observe the untransformed elements, so off-screen starting positions still trigger
         const observer = new IntersectionObserver(entries => {
             if (!entries.some(entry => entry.isIntersecting)) return;
             observer.disconnect();
             targets.forEach((target, i) => {
-                target.style.visibility = "";
+                target.style.opacity = "";
                 target.animate(getKeyframes(effect, from), {
                     duration,
                     delay: cascade ? i * duration / (targets.length + 1) : 0,
@@ -64,7 +64,7 @@ export default function Reveal({ children, effect = "fade", from, cascade, durat
 
         return () => {
             observer.disconnect();
-            targets.forEach(target => target.style.visibility = "");
+            targets.forEach(target => target.style.opacity = "");
         };
     }, [effect, from, cascade, duration]);
 
