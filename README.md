@@ -12,7 +12,7 @@ Website
 ### Tech Stack
 * React
 * SASS
-* NextJS
+* Next.js 16 (Node 20.9 or newer)
 
 ### Industry
 Skills Development

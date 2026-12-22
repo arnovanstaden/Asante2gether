@@ -1,4 +1,4 @@
-@import "../variables.scss";
+@use "../variables" as *;
 
 .grid {
     display: flex;
@@ -50,6 +50,10 @@
         width: 20%;
 
         img {
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
             transition: 0.4s ease-in-out;
         }
 

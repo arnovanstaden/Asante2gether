@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Slide, Roll } from "react-reveal"
+import Reveal from "./Reveal";
 
 // Components
 import Section from "./Section";
@@ -7,7 +7,7 @@ import Section from "./Section";
 // Styles
 import styles from "../styles/components/values.module.scss";
 
-export default function Proposition() {
+export default function Values() {
     return (
         <Section
             heading="Our Values"
@@ -15,9 +15,9 @@ export default function Proposition() {
             intro={<p>We <span>prioritise</span> results that <span>impact</span> communities directly.</p>}
         >
             <div className={styles.grid}>
-                <Slide left cascade>
+                <Reveal effect="slide" from="left" cascade>
                     <div className={styles.text}>
-                        <div className={`${styles.item} ${styles.first}`}>
+                        <div className={styles.item}>
                             <h5>
                                 <i className="bubble"></i>
                             Our Purpose
@@ -40,12 +40,12 @@ export default function Proposition() {
                             <p>To drive local economic revitalisation.</p>
                         </div>
                     </div>
-                </Slide>
-                <Roll right>
+                </Reveal>
+                <Reveal effect="roll" from="right">
                     <div className={styles.image}>
                         <Image src="/images/sections/values.png" alt="Asante2gether logo" width={700} height={700} />
                     </div>
-                </Roll>
+                </Reveal>
             </div>
         </Section >
     )

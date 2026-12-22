@@ -1,4 +1,4 @@
-@import "../variables.scss";
+@use "../variables" as *;
 
 .grid {
     display: grid;
@@ -9,6 +9,11 @@
         display: flex;
         justify-content: center;
         align-items: center;
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
     }
 
     .contact {
@@ -87,24 +92,25 @@
                     height: 6rem;
                 }
 
-                &:last-child {
+                &:last-of-type {
                     grid-column: 1/3;
                 }
             }
-        }
 
-        .button {
-            margin-top: 2rem;
-            background-color: $green;
-            border-radius: 1rem;
-            outline: none;
-            border: none;
-            color: $white;
-            cursor: pointer;
+            .button {
+                grid-column: 1/3;
+                justify-self: start;
+                margin-top: 1rem;
+                background-color: $green;
+                border-radius: 1rem;
+                border: none;
+                color: $white;
+                cursor: pointer;
 
-            span {
-                padding: 0.5rem 1.5rem;
-                display: block;
+                span {
+                    padding: 0.5rem 1.5rem;
+                    display: block;
+                }
             }
         }
     }
@@ -123,6 +129,10 @@
 
         .contact {
             align-items: center;
+
+            .form .button {
+                justify-self: center;
+            }
         }
     }
 }

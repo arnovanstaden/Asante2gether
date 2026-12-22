@@ -1,6 +1,6 @@
+import { FormEvent } from "react";
 import Image from "next/image";
-import { Roll, Slide } from "react-reveal";
-import axios from "axios"
+import Reveal from "./Reveal";
 
 // Components
 import Section from "./Section";
@@ -10,27 +10,24 @@ import styles from "../styles/components/contact.module.scss"
 
 export default function Contact() {
 
-    const submitContactForm = (e) => {
+    const submitContactForm = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        let data = {}
-        const form = document.getElementById("contact-form") as HTMLFormElement;
-        const formData = new FormData(form);
-        formData.forEach((value, key) => data[key] = value);
+        const form = e.currentTarget;
+        const data = Object.fromEntries(new FormData(form));
+        const errorMessage = "There seems to be a problem sending your message. Please send us your enquiry via email.";
 
-        axios({
-            method: "POST",
-            url: "https://getform.io/f/4fbcb412-43a3-4d8c-af68-61450c235831",
-            data: data
-        })
-            .then(result => {
-                if (result.status === 200) {
-                    form.reset();
-                    return alert("Thank you for your message. We'll get back to you soon!")
-                } else {
-                    return alert("There seems to be a problem sending your message. Please send us your enquiry via email.")
-                }
-            })
-            .catch(error => console.log(error))
+        try {
+            const result = await fetch("https://getform.io/f/4fbcb412-43a3-4d8c-af68-61450c235831", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify(data),
+            });
+            if (!result.ok) return alert(errorMessage);
+            form.reset();
+            alert("Thank you for your message. We'll get back to you soon!");
+        } catch {
+            alert(errorMessage);
+        }
     }
 
 
@@ -41,12 +38,12 @@ export default function Contact() {
             intro={<p>If you wish to make a <span>positive impact</span>, <span>improve the lives</span> of people, and <span>empower communities </span> to move out of poverty and into prosperity, contact us for a customised  strategic SED and CSI plan you can be proud of.</p>}
         >
             <div className={styles.grid}>
-                <Roll left>
+                <Reveal effect="roll" from="left">
                     <div className={styles.image}>
-                        <Image priority src="/images/sections/contact.png" alt="Asante2gether logo" width={600} height={600} />
+                        <Image src="/images/sections/contact.png" alt="Asante2gether logo" width={600} height={600} />
                     </div>
-                </Roll>
-                <Slide right>
+                </Reveal>
+                <Reveal effect="slide" from="right">
                     <div className={styles.contact}>
                         <ul className={styles.details}>
                             <li>
@@ -62,25 +59,25 @@ export default function Contact() {
                                 </p>
                             </li>
                         </ul>
-                        <form name="contact-form" id="contact-form" className={styles.form}>
+                        <form name="contact-form" id="contact-form" className={styles.form} onSubmit={submitContactForm}>
                             <div className={styles.group}>
-                                <label htmlFor="Name">Your Name</label>
-                                <input type="text" name="Name" placeholder="Your Name" required />
+                                <label htmlFor="name">Your Name</label>
+                                <input type="text" id="name" name="Name" placeholder="Your Name" autoComplete="name" required />
                             </div>
                             <div className={styles.group}>
-                                <label htmlFor="Email">Your Email</label>
-                                <input type="email" name="Email" placeholder="Your Email" required />
+                                <label htmlFor="email">Your Email</label>
+                                <input type="email" id="email" name="Email" placeholder="Your Email" autoComplete="email" required />
                             </div>
                             <div className={styles.group}>
-                                <label htmlFor="Message">Your Message</label>
-                                <textarea name="Message" placeholder="Your Message" required></textarea>
+                                <label htmlFor="message">Your Message</label>
+                                <textarea id="message" name="Message" placeholder="Your Message" required></textarea>
                             </div>
+                            <button type="submit" className={styles.button}>
+                                <span>Send Message</span>
+                            </button>
                         </form>
-                        <button type="submit" className={styles.button} onClick={(e) => submitContactForm(e)}>
-                            <span>Send Message</span>
-                        </button>
                     </div>
-                </Slide>
+                </Reveal>
             </div>
         </Section>
     )

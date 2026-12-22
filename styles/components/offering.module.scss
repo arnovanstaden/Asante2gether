@@ -4,34 +4,27 @@
 
     .image {
         width: 100%;
-
-        >div {
-            width: 100%;
-        }
-
+        display: flex;
+        justify-content: center;
 
         img {
+            display: block;
+            width: min(100%, 125vh);
+            height: auto;
+            aspect-ratio: 1;
             object-fit: contain;
-            max-height: 125vh;
             object-position: center center;
         }
     }
 
     @media screen and (max-width:768px) {
         .image {
-            max-height: unset;
-            display: unset;
+            display: block;
             width: 70%;
 
-            >div>div {
-                display: none !important;
-            }
-
             img {
-                max-height: unset;
-                height: 70% !important;
-                width: 70% !important;
-                position: unset !important;
+                width: 100%;
+                aspect-ratio: auto;
             }
         }
     }

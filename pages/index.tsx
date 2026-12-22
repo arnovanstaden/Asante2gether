@@ -10,9 +10,6 @@ import Approach from "../Components/Approach";
 import Offering from "../Components/Offering";
 import Contact from "../Components/Contact";
 
-// Styles
-import styles from "../styles/index.module.scss";
-
 export default function Home() {
   return (
     <>

@@ -1,4 +1,4 @@
-@import "./variables.scss";
+@use "variables" as *;
 
 // General
 body,
@@ -72,20 +72,6 @@ h6 {
     }
 
 }
-
-// Next Images
-.next-image {
-
-    img {
-        min-width: unset !important;
-        max-width: unset !important;
-        min-height: unset !important;
-        max-height: unset !important;
-        width: 100%;
-        height: auto;
-    }
-}
-
 
 // UI
 

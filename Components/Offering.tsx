@@ -1,5 +1,4 @@
-import Image from "next/image"
-import { useMediaQuery } from 'react-responsive'
+import { getImageProps } from "next/image"
 
 // Components
 import Section from "./Section";
@@ -9,7 +8,9 @@ import styles from "../styles/components/offering.module.scss"
 
 export default function Offering() {
 
-    const isMobileDevice = useMediaQuery({ query: '(max-width: 768px)' })
+    const alt = "Business people shaking hands";
+    const { props: mobile } = getImageProps({ src: "/images/sections/offering-mobile.png", width: 768, height: 768, alt, quality: 95 });
+    const { props: desktop } = getImageProps({ src: "/images/sections/offering.png", width: 1500, height: 1500, alt, quality: 95 });
 
     return (
         <Section
@@ -18,12 +19,10 @@ export default function Offering() {
         >
             <div className={styles.grid}>
                 <div className={styles.image}>
-                    {isMobileDevice
-                        ?
-                        <Image src="/images/sections/offering-mobile.png" width={768} height={768} alt="Business people shaking hands" quality={95} />
-                        :
-                        <Image src="/images/sections/offering.png" width={1500} height={1500} alt="Business people shaking hands" quality={95} />
-                    }
+                    <picture>
+                        <source media="(max-width: 768px)" srcSet={mobile.srcSet || mobile.src} width={mobile.width} height={mobile.height} />
+                        <img {...desktop} alt={alt} />
+                    </picture>
                 </div>
             </div>
         </Section>
